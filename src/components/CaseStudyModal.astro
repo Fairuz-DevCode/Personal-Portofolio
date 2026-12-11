@@ -1,0 +1,70 @@
+---
+import { projects } from '../data/projects';
+
+const caseStudiesJson = JSON.stringify(projects);
+---
+
+<div
+  id="case-study-modal"
+  data-projects={caseStudiesJson}
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+>
+  <div data-close-case-study class="fixed inset-0 bg-black/45 backdrop-blur-xs"></div>
+  <div class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[26px] bg-white border border-[#E4E4E7] p-6 sm:p-10 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 pb-6 border-b border-[#E4E4E7]">
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="cs-meta" class="text-[10px] font-medium uppercase tracking-[0.1em] text-[#71717A]"></span>
+          <span id="cs-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold"></span>
+        </div>
+        <h3 id="cs-title" class="text-2xl sm:text-4xl font-semibold tracking-tight text-ink mt-2"></h3>
+      </div>
+      <button
+        type="button"
+        data-close-case-study
+        aria-label="Close modal"
+        class="w-9 h-9 rounded-full border border-[#E4E4E7] flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors shrink-0 cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="py-6 space-y-6">
+      <div>
+        <h4 class="text-[10px] font-medium uppercase tracking-[0.1em] text-[#71717A] mb-2">Overview</h4>
+        <p id="cs-overview" class="text-sm sm:text-base leading-relaxed text-[#3F3F46]"></p>
+      </div>
+
+      <div class="rounded-[16px] bg-canvas border border-[#E4E4E7] p-5">
+        <h4 id="cs-highlights-title" class="text-[10px] font-medium uppercase tracking-[0.1em] text-ink mb-3">
+          Architecture &amp; Milestones
+        </h4>
+        <ul id="cs-highlights" class="space-y-2.5 text-sm text-[#3F3F46]"></ul>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] font-medium uppercase tracking-[0.1em] text-[#71717A] mb-2.5">Technology Stack</h4>
+        <div id="cs-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[#E4E4E7] flex flex-wrap items-center justify-between gap-3">
+      <a
+        id="cs-repo-link"
+        href="https://github.com/Fairuz-bit"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2.5 rounded-full border border-[#E4E4E7] hover:border-ink text-[11px] font-medium uppercase tracking-[0.08em] text-ink transition-colors"
+      >
+        View Domain / GitHub ↗
+      </a>
+      <button
+        type="button"
+        data-discuss-project
+        class="px-5 py-2.5 rounded-full bg-ink text-white text-[11px] font-medium uppercase tracking-[0.08em] hover:bg-[#27272A] transition-colors cursor-pointer"
+      >
+        Discuss This Project →
+      </button>
+    </div>
+  </div>
+</div>

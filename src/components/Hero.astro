@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import portraitImg from '../assets/fairuz-portrait.jpg';
+---
+
+<section class="pt-3 sm:pt-6 pb-16 sm:pb-24">
+  <!-- SVG ClipPath for Stepped L-Shaped Studio Frame with Smooth Concave Inner Corner -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <clipPath id="stepped-hero-clip" clipPathUnits="objectBoundingBox">
+        <path
+          d="
+            M 0,0.450
+            C 0,0.386 0.021,0.335 0.048,0.335
+            L 0.412,0.335
+            C 0.439,0.335 0.460,0.284 0.460,0.220
+            L 0.460,0.115
+            C 0.460,0.051 0.481,0 0.508,0
+            L 0.952,0
+            C 0.979,0 1,0.051 1,0.115
+            L 1,1
+            L 0,1
+            Z
+          "
+        />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Line 1: Full-width Editorial Serif -->
+  <h1 class="hero-serif uppercase text-ink select-none">
+    {profile.heroLine1}
+  </h1>
+
+  <!-- Stepped L-Shaped Frame + Portrait Composition -->
+  <div class="relative mt-1 sm:mt-2">
+    <!-- Mobile / Tablet (< md) -->
+    <div class="md:hidden">
+      <div class="hero-serif uppercase text-ink mb-5 select-none">
+        {profile.heroLine2}
+      </div>
+      <div class="relative w-full h-[340px] sm:h-[420px] rounded-[28px] bg-studio overflow-hidden flex items-end justify-center">
+        <Image
+          src={portraitImg}
+          alt={profile.portraitAlt}
+          class="h-[95%] w-auto object-contain object-bottom mix-blend-multiply select-none"
+        />
+        <a
+          href="#about"
+          aria-label="Scroll more to About section"
+          class="group absolute bottom-3.5 right-3.5 z-20 w-[58px] h-[58px] rounded-full bg-white text-ink shadow-[0_6px_22px_rgba(0,0,0,0.08)] flex items-center justify-center gap-1 hover:bg-ink hover:text-white transition-all duration-200"
+        >
+          <span class="text-[6.5px] font-semibold uppercase leading-[1.15] tracking-[0.06em] text-left">
+            SCROLL<br />MORE
+          </span>
+          <span class="text-xs leading-none transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Desktop Stepped L-Shaped Silhouette (>= md) -->
+    <div class="hidden md:block relative h-[380px] lg:h-[465px]">
+      <!-- Line 2 tucked inside top-left white notch -->
+      <div class="relative z-10 w-[44%] pt-1 lg:pt-2">
+        <span class="hero-serif uppercase text-ink block select-none">
+          {profile.heroLine2}
+        </span>
+      </div>
+
+      <!-- Stepped Studio Box -->
+      <div class="stepped-hero-box absolute inset-0 overflow-hidden">
+        <Image
+          src={portraitImg}
+          alt={profile.portraitAlt}
+          class="absolute right-6 lg:right-14 bottom-0 h-[96%] w-auto object-contain object-bottom mix-blend-multiply select-none"
+        />
+      </div>
+
+      <!-- Floating Circular White SCROLL MORE ↓ Button -->
+      <a
+        href="#about"
+        aria-label="Scroll more to About section"
+        class="group absolute -bottom-3 -right-3 lg:bottom-3 lg:right-3 z-20 w-[62px] h-[62px] rounded-full bg-white text-ink shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-[#E4E4E7]/60 flex items-center justify-center gap-1 hover:bg-ink hover:text-white transition-all duration-200"
+      >
+        <span class="text-[6.8px] font-semibold uppercase leading-[1.15] tracking-[0.06em] text-left">
+          SCROLL<br />MORE
+        </span>
+        <span class="text-xs leading-none transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
+      </a>
+    </div>
+  </div>
+</section>

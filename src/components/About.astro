@@ -1,0 +1,31 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="about" class="py-16 sm:py-24">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
+    <!-- Left Column: ABOUT ———→ -->
+    <div class="md:col-span-4 flex items-center gap-6 pt-2.5">
+      <span class="micro-serif text-[11px] font-semibold uppercase text-ink shrink-0">
+        ABOUT
+      </span>
+      <div class="flex items-center w-full max-w-[130px] text-[#71717A]" aria-hidden="true">
+        <span class="block h-[1px] w-full bg-[#71717A]/50"></span>
+        <svg class="w-3.5 h-3.5 -ml-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m0 0-5-5m5 5-5 5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right Column: Dual-Tone Editorial Paragraphs -->
+    <div class="md:col-span-8 space-y-8 text-[21px] sm:text-[26px] font-light leading-[1.45] tracking-[-0.015em] text-ink">
+      {profile.aboutParagraphs.map((paragraph) => (
+        <p>
+          {paragraph.map((segment) => (
+            <span class={segment.muted ? 'text-muted' : ''}>{segment.text}</span>
+          ))}
+        </p>
+      ))}
+    </div>
+  </div>
+</section>

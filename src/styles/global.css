@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-canvas: #F9F9F8;
+  --color-ink: #18181B;
+  --color-muted: #C2C2C6;
+  --color-studio: #E4E6EB;
+  --color-card-frame: #ECEEF1;
+  --color-footer: #333436;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Editorial Display Serif matching the reference hero */
+.hero-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(3.15rem, 9.1vw, 7.6rem);
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: -0.02em;
+}
+
+.micro-serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0.14em;
+}
+
+.skill-heading {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.vertical-back-top {
+  writing-mode: vertical-rl;
+}
+
+/* Stepped L-shaped hero studio box with smooth inner concave corner */
+.stepped-hero-box {
+  background: radial-gradient(circle at 75% 36%, #EFF1F5 0%, #E3E5EA 58%, #D9DCE2 100%);
+  -webkit-clip-path: url(#stepped-hero-clip);
+  clip-path: url(#stepped-hero-clip);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 9999px;
+}

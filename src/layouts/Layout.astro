@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.brandName} — ${profile.roleTitle}`,
+  description = profile.metaDescription,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-canvas text-ink selection:bg-ink selection:text-white relative">
+    <!-- Ultra-subtle editorial contour watermark -->
+    <div
+      class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.035]"
+      aria-hidden="true"
+    >
+      <svg class="w-full h-full" viewBox="0 0 1440 2400" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path d="M-120 260 C 240 120, 480 420, 860 280 C 1180 160, 1340 340, 1580 220" stroke="#18181B" stroke-width="1.1" />
+        <path d="M-120 295 C 240 155, 480 455, 860 315 C 1180 195, 1340 375, 1580 255" stroke="#18181B" stroke-width="1.1" />
+        <path d="M-100 1000 C 310 840, 560 1140, 940 980 C 1220 860, 1380 1040, 1560 930" stroke="#18181B" stroke-width="1.1" />
+        <path d="M-100 1035 C 310 875, 560 1175, 940 1015 C 1220 895, 1380 1075, 1560 965" stroke="#18181B" stroke-width="1.1" />
+        <path d="M-100 1720 C 280 1580, 540 1860, 910 1700 C 1200 1580, 1360 1750, 1560 1640" stroke="#18181B" stroke-width="1.1" />
+      </svg>
+    </div>
+
+    <slot />
+  </body>
+</html>

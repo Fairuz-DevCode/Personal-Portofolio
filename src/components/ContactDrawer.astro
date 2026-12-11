@@ -1,0 +1,120 @@
+---
+import { profile } from '../data/profile';
+---
+
+<div id="contact-modal" class="fixed inset-0 z-50 hidden">
+  <div data-close-contact class="fixed inset-0 bg-black/45 backdrop-blur-xs"></div>
+  <div class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-[#E4E4E7] p-6 sm:p-9 flex flex-col justify-between overflow-y-auto shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-[#E4E4E7]">
+        <span class="text-[11px] font-medium uppercase tracking-[0.1em] text-ink">
+          CONTACT US
+        </span>
+        <button
+          type="button"
+          data-close-contact
+          aria-label="Close contact drawer"
+          class="w-9 h-9 rounded-full border border-[#E4E4E7] flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-6 mb-6">
+        <h3 class="text-3xl font-light tracking-tight text-ink leading-tight">
+          Let’s build your next <span class="text-muted">digital product.</span>
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-[#71717A] leading-relaxed">
+          Available for UI/UX Design, Full-Stack Web Development, and Cross-Platform Mobile App collaborations.
+        </p>
+      </div>
+
+      <!-- One-Click Email Copy Box -->
+      <div class="flex items-center justify-between gap-2 p-3.5 rounded-[14px] bg-canvas border border-[#E4E4E7] mb-6">
+        <div class="truncate">
+          <span class="block text-[10px] uppercase tracking-[0.1em] text-[#71717A]">Direct Email</span>
+          <span class="text-xs sm:text-sm font-medium text-ink">{profile.contact.email}</span>
+        </div>
+        <button
+          type="button"
+          data-copy-email
+          class="px-3.5 py-1.5 rounded-full bg-white border border-[#E4E4E7] hover:border-ink text-[10px] font-medium uppercase tracking-[0.08em] text-ink shrink-0 transition-colors cursor-pointer"
+        >
+          Copy
+        </button>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contact-form" class="space-y-4">
+        <div>
+          <label for="sender-name" class="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#52525B] mb-1.5">
+            Your Name
+          </label>
+          <input
+            id="sender-name"
+            type="text"
+            required
+            placeholder="e.g. Andi Pratama"
+            class="w-full px-3.5 py-2.5 rounded-[12px] border border-[#E4E4E7] text-sm focus:outline-none focus:border-ink transition-colors"
+          />
+        </div>
+        <div>
+          <label for="sender-email" class="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#52525B] mb-1.5">
+            Email Address
+          </label>
+          <input
+            id="sender-email"
+            type="email"
+            required
+            placeholder="name@company.com"
+            class="w-full px-3.5 py-2.5 rounded-[12px] border border-[#E4E4E7] text-sm focus:outline-none focus:border-ink transition-colors"
+          />
+        </div>
+        <div>
+          <label for="sender-service" class="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#52525B] mb-1.5">
+            Service Needed
+          </label>
+          <select
+            id="sender-service"
+            class="w-full px-3.5 py-2.5 rounded-[12px] border border-[#E4E4E7] bg-white text-sm focus:outline-none focus:border-ink transition-colors"
+          >
+            <option value="Web Development">Web Development</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="End-to-End Product (UI/UX + Web/Mobile)">End-to-End Product (UI/UX + Dev)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sender-message" class="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#52525B] mb-1.5">
+            Project Scope / Message
+          </label>
+          <textarea
+            id="sender-message"
+            rows="3"
+            required
+            placeholder="Tell me about your project goals, features, or timeline..."
+            class="w-full px-3.5 py-2.5 rounded-[12px] border border-[#E4E4E7] text-sm focus:outline-none focus:border-ink transition-colors resize-none"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-full bg-ink text-white text-[11px] font-medium uppercase tracking-[0.1em] hover:bg-[#27272A] transition-colors cursor-pointer"
+        >
+          Send Inquiry →
+        </button>
+      </form>
+    </div>
+
+    <div class="pt-6 mt-6 border-t border-[#E4E4E7] flex items-center justify-between text-[10px] uppercase tracking-[0.1em] text-[#71717A]">
+      <span>{profile.location.short}</span>
+      <a
+        href={profile.contact.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-ink hover:underline"
+      >
+        GitHub ({profile.contact.githubHandle})
+      </a>
+    </div>
+  </div>
+</div>

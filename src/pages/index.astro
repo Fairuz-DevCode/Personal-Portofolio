@@ -1,0 +1,222 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Services from '../components/Services.astro';
+import Footer from '../components/Footer.astro';
+import CaseStudyModal from '../components/CaseStudyModal.astro';
+import ContactDrawer from '../components/ContactDrawer.astro';
+import Toast from '../components/Toast.astro';
+---
+
+<Layout>
+  <Navbar />
+
+  <main id="top" class="relative z-10 max-w-[1140px] mx-auto px-5 sm:px-10">
+    <Hero />
+    <About />
+    <Projects />
+    <Services />
+  </main>
+
+  <Footer />
+  <CaseStudyModal />
+  <ContactDrawer />
+  <Toast />
+
+  <script>
+    const statusClasses: Record<string, string> = {
+      emerald: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+      zinc: 'bg-zinc-100 text-zinc-800 border border-zinc-200',
+      amber: 'bg-amber-50 text-amber-800 border border-amber-200',
+    };
+
+    const csModal = document.getElementById('case-study-modal');
+    const contactModal = document.getElementById('contact-modal');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    const navbar = document.getElementById('navbar');
+
+    const projectsList = csModal?.dataset.projects ? JSON.parse(csModal.dataset.projects) : [];
+    const projectsMap = Object.fromEntries(projectsList.map((p: any) => [p.id, p]));
+    const contactEmail = toast?.dataset.email || 'hello@fairuzirhab.my.id';
+
+    let toastTimer: number | undefined;
+    function showToast(msg: string) {
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    function openCaseStudy(id: string) {
+      const data = projectsMap[id];
+      if (!data || !csModal) return;
+
+      const metaEl = document.getElementById('cs-meta');
+      const badgeEl = document.getElementById('cs-badge');
+      const titleEl = document.getElementById('cs-title');
+      const overviewEl = document.getElementById('cs-overview');
+      const highlightsTitleEl = document.getElementById('cs-highlights-title');
+      const highlightsEl = document.getElementById('cs-highlights');
+      const tagsEl = document.getElementById('cs-tags');
+      const repoLinkEl = document.getElementById('cs-repo-link') as HTMLAnchorElement | null;
+
+      if (metaEl) metaEl.textContent = data.meta;
+      if (badgeEl) {
+        badgeEl.className = `px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${statusClasses[data.statusTone] || statusClasses.zinc}`;
+        badgeEl.textContent = data.statusText;
+      }
+      if (titleEl) titleEl.textContent = data.title;
+      if (overviewEl) overviewEl.textContent = data.overview;
+      if (highlightsTitleEl) highlightsTitleEl.textContent = data.highlightsTitle;
+      if (repoLinkEl) repoLinkEl.href = data.repoUrl;
+
+      if (highlightsEl) {
+        highlightsEl.innerHTML = data.highlights
+          .map(
+            (item: string) =>
+              `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#18181B] mt-2 shrink-0"></span><span>${item}</span></li>`
+          )
+          .join('');
+      }
+
+      if (tagsEl) {
+        tagsEl.innerHTML = data.tags
+          .map(
+            (tag: string) =>
+              `<span class="px-3 py-1 rounded-full bg-[#ECEEF1] text-xs font-medium text-[#18181B]">${tag}</span>`
+          )
+          .join('');
+      }
+
+      csModal.classList.remove('hidden');
+      csModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      if (!csModal) return;
+      csModal.classList.add('hidden');
+      csModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openContactModal(serviceName?: string) {
+      if (!contactModal) return;
+      contactModal.classList.remove('hidden');
+      contactModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (serviceName) {
+        const selectEl = document.getElementById('sender-service') as HTMLSelectElement | null;
+        if (selectEl) {
+          for (let i = 0; i < selectEl.options.length; i++) {
+            if (selectEl.options[i].value.toLowerCase().includes(serviceName.toLowerCase())) {
+              selectEl.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    function closeContactModal() {
+      if (!contactModal) return;
+      contactModal.classList.add('hidden');
+      contactModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    async function copyEmail() {
+      try {
+        await navigator.clipboard.writeText(contactEmail);
+        showToast(`Copied ${contactEmail}`);
+      } catch {
+        showToast(contactEmail);
+      }
+    }
+
+    // Bind Case Study triggers
+    document.querySelectorAll<HTMLElement>('[data-open-case-study]').forEach((el) => {
+      const id = el.dataset.openCaseStudy;
+      if (!id) return;
+      el.addEventListener('click', () => openCaseStudy(id));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCaseStudy(id);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-close-case-study]').forEach((el) => {
+      el.addEventListener('click', closeCaseStudy);
+    });
+
+    document.querySelector('[data-discuss-project]')?.addEventListener('click', () => {
+      closeCaseStudy();
+      openContactModal();
+    });
+
+    // Bind Contact triggers
+    document.querySelectorAll('[data-open-contact]').forEach((el) => {
+      el.addEventListener('click', () => openContactModal());
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-open-contact-service]').forEach((el) => {
+      const service = el.dataset.openContactService;
+      el.addEventListener('click', () => openContactModal(service));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openContactModal(service);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-close-contact]').forEach((el) => {
+      el.addEventListener('click', closeContactModal);
+    });
+
+    document.querySelectorAll('[data-copy-email]').forEach((el) => {
+      el.addEventListener('click', copyEmail);
+    });
+
+    // Contact form submission
+    const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('sender-name') as HTMLInputElement | null;
+      const serviceSelect = document.getElementById('sender-service') as HTMLSelectElement | null;
+      const name = nameInput?.value.trim() || '';
+      const service = serviceSelect?.value || 'Project';
+      closeContactModal();
+      contactForm.reset();
+      showToast(`Thank you ${name || 'for reaching out'}! ${service} inquiry sent.`);
+    });
+
+    // Navbar scroll border
+    window.addEventListener('scroll', () => {
+      if (!navbar) return;
+      if (window.scrollY > 16) {
+        navbar.classList.add('border-b', 'border-[#E4E4E7]');
+      } else {
+        navbar.classList.remove('border-b', 'border-[#E4E4E7]');
+      }
+    });
+
+    // Escape key closes modals
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCaseStudy();
+        closeContactModal();
+      }
+    });
+  </script>
+</Layout>

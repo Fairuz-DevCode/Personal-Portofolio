@@ -1,0 +1,47 @@
+---
+import { profile } from '../data/profile';
+---
+
+<header
+  id="navbar"
+  class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md transition-colors duration-200"
+>
+  <div class="max-w-[1140px] mx-auto px-5 sm:px-10 h-20 sm:h-24 flex items-center justify-between">
+    <!-- Left: Brand -->
+    <a
+      href="#top"
+      class="text-[11px] font-medium uppercase tracking-[0.09em] text-ink hover:opacity-60 transition-opacity"
+    >
+      {profile.brandName}
+    </a>
+
+    <!-- Center: 2x2 Micro-Grid matching reference -->
+    <nav
+      aria-label="Primary Navigation"
+      class="grid grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-1 text-[10px] font-medium uppercase tracking-[0.09em]"
+    >
+      <a href="#top" class="inline-flex items-center gap-1.5 text-ink">
+        <span class="text-[8px] leading-none">▸</span>
+        <span>HOME</span>
+      </a>
+      <a href="#about" class="text-[#71717A] hover:text-ink transition-colors">
+        ABOUT
+      </a>
+      <a href="#project" class="pl-3 text-[#71717A] hover:text-ink transition-colors">
+        PROJECT
+      </a>
+      <a href="#service" class="text-[#71717A] hover:text-ink transition-colors">
+        SERVICE
+      </a>
+    </nav>
+
+    <!-- Right: Contact Trigger -->
+    <button
+      type="button"
+      data-open-contact
+      class="text-[11px] font-medium uppercase tracking-[0.09em] text-ink hover:text-[#71717A] transition-colors cursor-pointer"
+    >
+      CONTACT US
+    </button>
+  </div>
+</header>
