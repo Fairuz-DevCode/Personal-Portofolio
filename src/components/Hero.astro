@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { profile } from '../data/profile';
-import portraitImg from '../assets/fairuz-portrait.jpg';
 ---
 
-<section class="pt-3 sm:pt-6 pb-16 sm:pb-24">
+<section class="min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-6rem)] flex flex-col justify-center pt-3 sm:pt-6 pb-10 sm:pb-14">
   <!-- SVG ClipPath for Stepped L-Shaped Studio Frame with Smooth Concave Inner Corner -->
   <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
     <defs>
@@ -19,8 +17,10 @@ import portraitImg from '../assets/fairuz-portrait.jpg';
             C 0.460,0.051 0.481,0 0.508,0
             L 0.952,0
             C 0.979,0 1,0.051 1,0.115
-            L 1,1
-            L 0,1
+            L 1,0.885
+            C 1,0.949 0.979,1 0.952,1
+            L 0.048,1
+            C 0.021,1 0,0.949 0,0.885
             Z
           "
         />
@@ -41,11 +41,6 @@ import portraitImg from '../assets/fairuz-portrait.jpg';
         {profile.heroLine2}
       </div>
       <div class="relative w-full h-[340px] sm:h-[420px] rounded-[28px] bg-studio overflow-hidden flex items-end justify-center">
-        <Image
-          src={portraitImg}
-          alt={profile.portraitAlt}
-          class="h-[95%] w-auto object-contain object-bottom mix-blend-multiply select-none"
-        />
         <a
           href="#about"
           aria-label="Scroll more to About section"
@@ -69,19 +64,13 @@ import portraitImg from '../assets/fairuz-portrait.jpg';
       </div>
 
       <!-- Stepped Studio Box -->
-      <div class="stepped-hero-box absolute inset-0 overflow-hidden">
-        <Image
-          src={portraitImg}
-          alt={profile.portraitAlt}
-          class="absolute right-6 lg:right-14 bottom-0 h-[96%] w-auto object-contain object-bottom mix-blend-multiply select-none"
-        />
-      </div>
+      <div class="stepped-hero-box absolute inset-0 overflow-hidden"></div>
 
       <!-- Floating Circular White SCROLL MORE ↓ Button -->
       <a
         href="#about"
         aria-label="Scroll more to About section"
-        class="group absolute -bottom-3 -right-3 lg:bottom-3 lg:right-3 z-20 w-[62px] h-[62px] rounded-full bg-white text-ink shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-[#E4E4E7]/60 flex items-center justify-center gap-1 hover:bg-ink hover:text-white transition-all duration-200"
+        class="group absolute -bottom-16 right-0 z-20 w-[62px] h-[62px] rounded-full bg-white text-ink shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-[#E4E4E7]/80 flex items-center justify-center gap-1 hover:bg-ink hover:text-white transition-all duration-200"
       >
         <span class="text-[6.8px] font-semibold uppercase leading-[1.15] tracking-[0.06em] text-left">
           SCROLL<br />MORE

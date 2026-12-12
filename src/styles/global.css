@@ -6,7 +6,7 @@
 
   --color-canvas: #F9F9F8;
   --color-ink: #18181B;
-  --color-muted: #C2C2C6;
+  --color-muted: #71717A;
   --color-studio: #E4E6EB;
   --color-card-frame: #ECEEF1;
   --color-footer: #333436;
@@ -29,7 +29,7 @@
 /* Editorial Display Serif matching the reference hero */
 .hero-serif {
   font-family: var(--font-serif);
-  font-size: clamp(3.15rem, 9.1vw, 7.6rem);
+  font-size: clamp(2.75rem, 11vw, 9.6rem);
   font-weight: 400;
   line-height: 0.91;
   letter-spacing: -0.02em;

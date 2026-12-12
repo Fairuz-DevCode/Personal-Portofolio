@@ -7,6 +7,8 @@ export interface ProjectItem {
   statusText: string;
   statusTone: 'emerald' | 'zinc' | 'amber';
   repoUrl: string;
+  liveUrl?: string;
+  githubUrl: string;
   overview: string;
   highlightsTitle: string;
   highlights: string[];
@@ -23,6 +25,8 @@ export const projects: ProjectItem[] = [
     statusText: 'Production Live',
     statusTone: 'emerald',
     repoUrl: 'https://webgis.fairuzirhab.my.id',
+    liveUrl: 'https://webgis.fairuzirhab.my.id',
+    githubUrl: 'https://github.com/Fairuz-DevCode',
     overview:
       'Interactive peatland fire hotspot monitoring and environmental factor analysis GIS deployed at webgis.fairuzirhab.my.id. Aggregates NASA FIRMS satellite thermal anomalies and ERA5 climate reanalysis data for real-time spatial decision-making.',
     highlightsTitle: 'Architecture Highlights',
@@ -50,7 +54,9 @@ export const projects: ProjectItem[] = [
     domain: 'streetwear.fairuzirhab.my.id',
     statusText: 'Full-Stack Platform',
     statusTone: 'zinc',
-    repoUrl: 'https://github.com/Fairuz-bit',
+    repoUrl: 'https://github.com/Fairuz-DevCode',
+    liveUrl: 'https://streetwear.fairuzirhab.my.id',
+    githubUrl: 'https://github.com/Fairuz-DevCode',
     overview:
       'End-to-end footwear commerce architecture built with NestJS, React, TypeScript, and Prisma ORM. Features secure HTTP-Only JWT cookie rotation, webhook-verified Midtrans QRIS payments, and automated Biteship courier logistics.',
     highlightsTitle: 'Architecture Highlights',
@@ -73,28 +79,29 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'mobile',
-    meta: 'Project 03 / Cross-Platform Mobile MVP',
-    title: 'Aplikasi Mobile (Pre-APK)',
-    subtitle: 'Flutter & React Native Expo + Laravel API',
-    domain: 'github.com/Fairuz-bit',
-    statusText: 'In Development · Pre-APK Build',
+    meta: 'Project 02 / Mobile Reservation App',
+    title: 'Restaurant Booking App',
+    subtitle: 'React Native · Laravel REST API · Real-Time Table Reservation',
+    domain: 'github.com/Fairuz-DevCode',
+    statusText: 'In Development',
     statusTone: 'amber',
-    repoUrl: 'https://github.com/Fairuz-bit',
+    repoUrl: 'https://github.com/Fairuz-DevCode',
+    liveUrl: '',
+    githubUrl: 'https://github.com/Fairuz-DevCode',
     overview:
-      'Cross-platform mobile application prototype and REST API integration currently in active development using Flutter & React Native (Expo) backed by a Laravel API. Core reservation & mobile commerce flows are wired and verified, while the signed Android APK release build is pending final compilation.',
-    highlightsTitle: 'Development Milestone Tracker',
+      'Mobile restaurant table booking application built with React Native and backed by a Laravel REST API. Enables guests to browse dining venues, check real-time table availability, pre-order menu items, and confirm reservations with instant QR check-in passes.',
+    highlightsTitle: 'Core Features',
     highlights: [
-      'Completed: Interactive mobile UI screens, navigation flows, and local state management in Flutter & Expo.',
-      'Completed: Backend REST API endpoints in Laravel with token authentication and real-time slot/order sync.',
-      'Pending Milestone: Final QA pass and signed Android APK compilation / release packaging.',
+      'Real-time table availability and time-slot booking with instant reservation confirmation.',
+      'Interactive restaurant discovery, digital menu browsing, and optional pre-order checkout.',
+      'Automated QR code booking pass for seamless front-desk check-in synced with Laravel API.',
     ],
     tags: [
-      'Flutter',
       'React Native',
-      'Expo',
-      'Laravel REST API',
       'TypeScript',
-      'Pre-APK Build',
+      'Laravel API',
+      'PostgreSQL',
+      'QR Check-In',
     ],
   },
 ];

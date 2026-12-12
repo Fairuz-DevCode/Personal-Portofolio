@@ -4,44 +4,139 @@ import { profile } from '../data/profile';
 
 <header
   id="navbar"
-  class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md transition-colors duration-200"
+  class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md transition-colors duration-300"
 >
-  <div class="max-w-[1140px] mx-auto px-5 sm:px-10 h-20 sm:h-24 flex items-center justify-between">
+  <div class="max-w-[1400px] mx-auto px-6 sm:px-8 h-18 sm:h-24 flex items-center justify-between">
     <!-- Left: Brand -->
     <a
       href="#top"
-      class="text-[11px] font-medium uppercase tracking-[0.09em] text-ink hover:opacity-60 transition-opacity"
+      class="text-[11px] font-medium uppercase tracking-[0.09em] text-ink hover:opacity-70 transition-opacity shrink-0"
     >
       {profile.brandName}
     </a>
 
-    <!-- Center: 2x2 Micro-Grid matching reference -->
+    <!-- Center: Desktop Horizontal Navigation -->
     <nav
       aria-label="Primary Navigation"
-      class="grid grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-1 text-[10px] font-medium uppercase tracking-[0.09em]"
+      class="hidden md:flex items-center gap-6 lg:gap-9 text-[10px] font-medium uppercase tracking-[0.09em]"
     >
-      <a href="#top" class="inline-flex items-center gap-1.5 text-ink">
-        <span class="text-[8px] leading-none">▸</span>
+      <a href="#top" data-nav-link="top" class="inline-flex items-center gap-1.5 text-ink transition-colors">
+        <span class="nav-arrow text-[8px] leading-none">▸</span>
         <span>HOME</span>
       </a>
-      <a href="#about" class="text-[#71717A] hover:text-ink transition-colors">
-        ABOUT
+      <a href="#about" data-nav-link="about" class="inline-flex items-center gap-1.5 text-[#71717A] hover:text-ink transition-colors">
+        <span class="nav-arrow text-[8px] leading-none hidden">▸</span>
+        <span>ABOUT</span>
       </a>
-      <a href="#project" class="pl-3 text-[#71717A] hover:text-ink transition-colors">
-        PROJECT
+      <a href="#project" data-nav-link="project" class="inline-flex items-center gap-1.5 text-[#71717A] hover:text-ink transition-colors">
+        <span class="nav-arrow text-[8px] leading-none hidden">▸</span>
+        <span>PROJECT</span>
       </a>
-      <a href="#service" class="text-[#71717A] hover:text-ink transition-colors">
-        SERVICE
+      <a href="#service" data-nav-link="service" class="inline-flex items-center gap-1.5 text-[#71717A] hover:text-ink transition-colors">
+        <span class="nav-arrow text-[8px] leading-none hidden">▸</span>
+        <span>SERVICE</span>
       </a>
     </nav>
 
-    <!-- Right: Contact Trigger -->
+    <!-- Right: Desktop Contact Trigger -->
     <button
       type="button"
       data-open-contact
-      class="text-[11px] font-medium uppercase tracking-[0.09em] text-ink hover:text-[#71717A] transition-colors cursor-pointer"
+      class="hidden md:inline-block text-[11px] font-medium uppercase tracking-[0.09em] text-ink hover:text-[#71717A] transition-colors cursor-pointer"
     >
       CONTACT US
     </button>
+
+    <!-- Right: Mobile Hamburger Trigger -->
+    <button
+      id="mobile-menu-open"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      class="md:hidden p-2 -mr-2 flex items-center justify-center text-ink hover:opacity-60 transition-opacity cursor-pointer"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
   </div>
 </header>
+
+<!-- Mobile Right Sidebar Drawer -->
+<div
+  id="mobile-nav-drawer"
+  class="fixed inset-0 z-50 hidden md:hidden"
+  aria-hidden="true"
+>
+  <div id="mobile-nav-backdrop" class="absolute inset-0 bg-ink/35 backdrop-blur-[2px]"></div>
+
+  <aside class="absolute top-0 right-0 h-full w-72 max-w-[82vw] bg-white shadow-2xl border-l border-[#E4E4E7] p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-[#E4E4E7]">
+        <span class="text-[11px] font-medium uppercase tracking-[0.09em] text-ink">
+          {profile.brandName}
+        </span>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          aria-label="Close menu"
+          class="p-1.5 -mr-1.5 flex items-center justify-center text-ink hover:opacity-60 transition-opacity cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile Navigation" class="mt-8 flex flex-col gap-5 text-xs font-medium uppercase tracking-[0.1em]">
+        <a href="#top" data-mobile-nav-link class="text-ink hover:text-[#71717A] transition-colors">HOME</a>
+        <a href="#about" data-mobile-nav-link class="text-[#52525B] hover:text-ink transition-colors">ABOUT</a>
+        <a href="#project" data-mobile-nav-link class="text-[#52525B] hover:text-ink transition-colors">PROJECT</a>
+        <a href="#service" data-mobile-nav-link class="text-[#52525B] hover:text-ink transition-colors">SERVICE</a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-[#E4E4E7]">
+      <button
+        type="button"
+        data-open-contact
+        data-mobile-nav-link
+        class="w-full py-3 rounded-full bg-ink text-white text-[11px] font-semibold uppercase tracking-[0.1em] hover:bg-[#27272A] transition-colors cursor-pointer"
+      >
+        Contact Us →
+      </button>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+  const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
+
+  const openMenu = () => {
+    if (!drawer) return;
+    drawer.classList.remove('hidden');
+    drawer.setAttribute('aria-hidden', 'false');
+    openBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMenu = () => {
+    if (!drawer) return;
+    drawer.classList.add('hidden');
+    drawer.setAttribute('aria-hidden', 'true');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  openBtn?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  backdrop?.addEventListener('click', closeMenu);
+  mobileLinks.forEach((el) => el.addEventListener('click', closeMenu));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>

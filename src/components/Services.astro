@@ -1,10 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import { profile } from '../data/profile';
 import { services } from '../data/services';
+import mobileDevImg from '../assets/mobile-dev.webp';
+import uiUxImg from '../assets/ui-ux.webp';
+import webDevImg from '../assets/web-dev.webp';
 ---
 
 <!-- ASYMMETRIC SERVICES INTRO -->
-<section id="service" class="py-16 sm:py-24">
+<section id="service" class="scroll-mt-24 pt-24 sm:pt-36 pb-16 sm:pb-24">
   <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
     <div class="md:col-span-4 flex items-center gap-6 pt-2.5">
       <span class="micro-serif text-[11px] font-semibold uppercase text-ink shrink-0">
@@ -73,76 +77,27 @@ import { services } from '../data/services';
           ]}
         >
           {service.visualType === 'uiux' && (
-            <div class="w-full h-full rounded-[22px] bg-ink p-4 text-white flex flex-col justify-between">
-              <div class="flex items-center justify-between text-[9px] font-mono text-[#9CA3AF]">
-                <span>WIREFRAME // FIGMA</span>
-                <span>12-COL</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 my-auto">
-                <div class="h-16 rounded-lg border border-dashed border-[#52525B] p-2 flex flex-col justify-between">
-                  <div class="w-6 h-1.5 rounded bg-[#9CA3AF]"></div>
-                  <div class="w-full h-6 rounded bg-[#27272A]"></div>
-                </div>
-                <div class="h-16 rounded-lg border border-dashed border-[#52525B] p-2 flex flex-col justify-between">
-                  <div class="w-8 h-1.5 rounded bg-emerald-400"></div>
-                  <div class="w-full h-6 rounded bg-[#27272A]"></div>
-                </div>
-                <div class="col-span-2 h-12 rounded-lg border border-[#3F3F46] bg-[#27272A]/70 px-3 flex items-center justify-between">
-                  <span class="text-[9.5px] font-mono text-[#E4E4E7]">Design Tokens</span>
-                  <span class="px-2 py-0.5 rounded bg-white text-ink text-[8.5px] font-semibold">v2.4</span>
-                </div>
-              </div>
-              <div class="text-[9px] font-mono text-[#9CA3AF] flex justify-between">
-                <span>Interactive Prototype</span>
-                <span>↗</span>
-              </div>
-            </div>
+            <Image
+              src={uiUxImg}
+              alt="UI/UX Design"
+              class="w-full h-full object-cover rounded-[22px]"
+            />
           )}
 
           {service.visualType === 'web' && (
-            <div class="w-full h-full rounded-[22px] bg-white border border-[#E4E4E7] p-4 flex flex-col justify-between">
-              <div class="flex items-center justify-between text-[9px] font-mono text-[#71717A]">
-                <span>FULL-STACK // API</span>
-                <span class="text-emerald-600 font-semibold">200 OK</span>
-              </div>
-              <div class="space-y-2 my-auto">
-                <div class="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between">
-                  <span class="text-[10px] font-semibold text-ink">React + TypeScript</span>
-                  <span class="w-2 h-2 rounded-full bg-ink"></span>
-                </div>
-                <div class="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between">
-                  <span class="text-[10px] font-semibold text-ink">NestJS · Laravel · FastAPI</span>
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-                <div class="p-2.5 rounded-lg bg-ink text-white flex items-center justify-between">
-                  <span class="text-[10px] font-mono">PostGIS + Docker + EC2</span>
-                  <span class="text-[9px] text-emerald-400">SSL</span>
-                </div>
-              </div>
-              <div class="text-[9px] font-mono text-[#71717A] flex justify-between">
-                <span>End-to-End Architecture</span>
-                <span>↗</span>
-              </div>
-            </div>
+            <Image
+              src={webDevImg}
+              alt="Web Development"
+              class="w-full h-full object-cover rounded-[22px]"
+            />
           )}
 
           {service.visualType === 'mobile' && (
-            <div class="w-full h-full rounded-[22px] bg-[#1E293B] p-4 text-white flex flex-col justify-between">
-              <div class="flex items-center justify-between text-[9px] font-mono text-slate-400">
-                <span>MOBILE // IDE</span>
-                <span class="text-sky-400">iOS · Android</span>
-              </div>
-              <div class="rounded-xl bg-[#0F172A] p-3 font-mono text-[9.5px] leading-relaxed text-slate-300 border border-slate-700/80 my-auto">
-                <p><span class="text-sky-400">const</span> syncApp = <span class="text-amber-300">async</span> () =&gt; {'{'}</p>
-                <p class="pl-3">await api.get(<span class="text-emerald-400">'/v1/feed'</span>);</p>
-                <p class="pl-3">setState({'{'} ready: <span class="text-sky-400">true</span> {'}'});</p>
-                <p>{'}'};</p>
-              </div>
-              <div class="text-[9px] font-mono text-slate-400 flex justify-between">
-                <span>Flutter · React Native</span>
-                <span>↗</span>
-              </div>
-            </div>
+            <Image
+              src={mobileDevImg}
+              alt="Mobile Development"
+              class="w-full h-full object-cover rounded-[22px]"
+            />
           )}
         </div>
       </div>
