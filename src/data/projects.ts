@@ -18,15 +18,15 @@ export interface ProjectItem {
 export const projects: ProjectItem[] = [
   {
     id: 'webgis',
-    meta: 'Project 01 / Spatial & Cloud Platform',
+    meta: 'Project 03 / Spatial & Cloud Platform',
     title: 'Karhutla WebGIS Monitoring',
     subtitle: 'React, Leaflet, Python FastAPI & PostgreSQL/PostGIS',
     domain: 'webgis.fairuzirhab.my.id',
     statusText: 'Production Live',
     statusTone: 'emerald',
-    repoUrl: 'https://webgis.fairuzirhab.my.id',
+    repoUrl: 'https://github.com/Fairuz-DevCode/FIRMS-WEBGIS',
     liveUrl: 'https://webgis.fairuzirhab.my.id',
-    githubUrl: 'https://github.com/Fairuz-DevCode',
+    githubUrl: 'https://github.com/Fairuz-DevCode/FIRMS-WEBGIS',
     overview:
       'Interactive peatland fire hotspot monitoring and environmental factor analysis GIS deployed at webgis.fairuzirhab.my.id. Aggregates NASA FIRMS satellite thermal anomalies and ERA5 climate reanalysis data for real-time spatial decision-making.',
     highlightsTitle: 'Architecture Highlights',
@@ -48,15 +48,15 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'streetwear',
-    meta: 'Project 02 / Full-Stack Commerce',
+    meta: 'Project 01 / Full-Stack Commerce',
     title: 'StreetWear E-Commerce',
     subtitle: 'NestJS · React · Prisma · HTTP-Only JWT · Midtrans QRIS · Biteship',
     domain: 'streetwear.fairuzirhab.my.id',
     statusText: 'Full-Stack Platform',
     statusTone: 'zinc',
-    repoUrl: 'https://github.com/Fairuz-DevCode',
+    repoUrl: 'https://github.com/Fairuz-DevCode/NEXA',
     liveUrl: 'https://streetwear.fairuzirhab.my.id',
-    githubUrl: 'https://github.com/Fairuz-DevCode',
+    githubUrl: 'https://github.com/Fairuz-DevCode/NEXA',
     overview:
       'End-to-end footwear commerce architecture built with NestJS, React, TypeScript, and Prisma ORM. Features secure HTTP-Only JWT cookie rotation, webhook-verified Midtrans QRIS payments, and automated Biteship courier logistics.',
     highlightsTitle: 'Architecture Highlights',
